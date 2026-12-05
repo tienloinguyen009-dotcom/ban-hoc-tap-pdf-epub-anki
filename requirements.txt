@@ -1,0 +1,7 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+pypdf==5.1.0
+mobi==0.3.3
+requests==2.32.3
+genanki==0.13.1

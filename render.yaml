@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: ban-hoc-tap-anki
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: MAX_PDF_MB
+        value: "300"

@@ -1,0 +1,47 @@
+<!-- Dùng cú pháp chuẩn của Anki để giữ lại mặt trước, sau đó ngăn cách bằng đường line công nghệ để hiển thị mặt sau -->
+{{FrontSide}}
+
+<div class="card-divider"></div>
+
+<div class="future-card back-details">
+  <!-- Phần nghĩa của từ -->
+  <div class="definition-section">
+    <div class="def-box vi-def">
+      <span class="label">VN</span>
+      <span class="content">{{Nghĩa tiếng Việt}}</span>
+    </div>
+    <div class="def-box en-def">
+      <span class="label">EN</span>
+      <span class="content">{{Nghĩa tiếng Anh}}</span>
+    </div>
+  </div>
+
+  <!-- Phần ví dụ minh họa -->
+  <div class="examples-section">
+    <!-- Ví dụ 1 -->
+    <div class="example-item">
+      <div class="ex-number">EX 01</div>
+      <div class="ex-content">
+        <p class="example-text">{{Ví dụ 1}}</p>
+        <p class="example-meaning">{{Nghĩa ví dụ 1}}</p>
+      </div>
+    </div>
+
+    <!-- Ví dụ 2 -->
+    <div class="example-item">
+      <div class="ex-number">EX 02</div>
+      <div class="ex-content">
+        <p class="example-text">{{Ví dụ 2}}</p>
+        <p class="example-meaning">{{Nghĩa ví dụ 2}}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="thes-section">
+    <div class="thes-title">THESAURUS</div>
+    {{#Đồng nghĩa}}<div class="thes-row"><span class="label">≈</span><span class="thes-list">{{Đồng nghĩa}}</span></div>{{/Đồng nghĩa}}
+    {{#Trái nghĩa}}<div class="thes-row"><span class="label">≠</span><span class="thes-list">{{Trái nghĩa}}</span></div>{{/Trái nghĩa}}
+    {{#Sắc độ}}<div class="thes-row"><span class="label">◐</span><span class="thes-list shade">{{Sắc độ}}</span></div>{{/Sắc độ}}
+  </div>
+  <div class="motto">«Chăm lo học hỏi là yêu mến Đức Khôn ngoan.» <i>(Kn 6,17)</i></div>
+</div>

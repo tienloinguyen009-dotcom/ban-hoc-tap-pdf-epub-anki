@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ban Học Tập · PDF → Anki</title><link rel="icon" href="/logo.png">
+<style>
+:root{--bg:#090d16;--sf:#101828;--s2:#18233a;--bd:rgba(212,175,55,.3);--gold:#D4AF37;--gl:#F3E5AB;--tx:#F8FAFC;--mu:#94A3B8;--ok:#2ecc71;--er:#ff5c6c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Inter,"Segoe UI",Roboto,Arial,sans-serif}
+.w{max-width:1000px;margin:0 auto;padding:20px 14px 60px}
+header{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--bd);margin-bottom:18px}
+header img{width:56px;height:56px;border-radius:50%;border:1px solid var(--gold);box-shadow:0 0 12px rgba(212,175,55,.4)}
+h1{margin:0;font-size:20px;color:var(--gl)}.motto{font-size:13px;color:var(--mu);font-style:italic}
+.p{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.p h2{margin:0 0 12px;font-size:15px;color:var(--gold)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:block;font-size:12px;color:var(--mu);margin-bottom:4px;font-weight:600}
+input,select{width:100%;background:var(--s2);border:1px solid rgba(255,255,255,.1);color:var(--tx);border-radius:9px;padding:8px 10px;font:inherit}
+input:focus,select:focus{outline:0;border-color:var(--gold)}
+.b{background:var(--s2);border:1px solid var(--bd);color:var(--tx);padding:8px 14px;border-radius:9px;font-weight:600;cursor:pointer;font:inherit}
+.b:disabled{opacity:.45;cursor:not-allowed}.pr{background:linear-gradient(135deg,var(--gold),#997A15);color:#000;border:0}
+.r{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.st{font-size:13px;color:var(--mu);margin-top:8px}.ok{color:var(--ok)}.er{color:var(--er)}
+.bar{height:8px;background:var(--s2);border-radius:9px;overflow:hidden;margin-top:12px}.bar div{height:100%;width:0;background:var(--gold);transition:width .3s}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:5px 6px;text-align:left;border-top:1px solid rgba(255,255,255,.07)}
+td input[type=text],td input[type=number]{padding:5px 7px}td input[type=number]{width:74px}
+.cl{max-height:460px;overflow:auto}.t{color:var(--gl);font-weight:700}.mu{color:var(--mu)}
+</style></head><body><div class="w">
+<header><img src="/logo.png" alt="Logo"><div><h1>Ban Học Tập · PDF → Anki</h1><div class="motto">«Chăm lo học hỏi là yêu mến Đức Khôn ngoan.» (Kn 6,17)</div></div></header>
+
+<section class="p"><h2>1. Tải sách / tài liệu</h2>
+<div class="g"><div><label>PDF · EPUB · MOBI · AZW3 · DOC · DOCX (tối đa 300 MB)</label><input type="file" id="pdf" accept=".pdf,.epub,.mobi,.azw3,.azw,.doc,.docx"></div>
+<div><label>Ngôn ngữ của sách</label><select id="lang"><option value="en">English (CEFR)</option><option value="fr">Français (CEFR)</option><option value="de">Deutsch (CEFR)</option><option value="it">Italiano (CEFR)</option><option value="ja">日本語 (JLPT)</option><option value="zh">中文 (HSK)</option></select></div>
+<div><label>Trình độ từ vựng lấy ra</label><select id="level"></select></div>
+<div><label>Tên bộ thẻ (deck cha)</label><input id="deck" placeholder="Ví dụ: Sách tiếng Pháp 1"></div></div>
+<div class="st" id="pst"></div></section>
+
+<section class="p"><h2>2. Kết nối AI</h2>
+<div class="g"><div><label>Nhà cung cấp</label><select id="prov"><option value="gemini">Google Gemini</option><option value="openai">OpenAI</option></select></div>
+<div><label>Model ID (sửa được)</label><input id="model" value="gemini-2.5-flash"></div>
+<div><label>API Key (chỉ giữ trong tab này)</label><input type="password" id="key" autocomplete="off"></div></div>
+<div class="r"><button class="b" id="test">🔌 Kiểm tra API</button></div><div class="st" id="ast"></div></section>
+
+<section class="p"><h2>3. Chọn chương / khoảng trang</h2>
+<div class="st" style="margin:0 0 8px">Chương tự lấy từ bookmark (PDF), mục lục (EPUB/MOBI/AZW3) hoặc kiểu Heading (Word); không có thì dùng 1 mục toàn quyển. Mỗi chương thành một deck con.</div>
+<div class="cl"><table><thead><tr><th></th><th>Tên chương</th><th>Từ trang/đoạn</th><th>Đến</th><th></th></tr></thead><tbody id="chs"></tbody></table></div>
+<div class="g" style="margin-top:12px"><div><label>Số trang gửi AI mỗi lượt</label><input type="number" id="win" value="3" min="1" max="10"></div></div>
+<div class="r"><button class="b pr" id="run" disabled>▶ Phân tích</button><button class="b" id="stop" style="display:none">⏹ Dừng</button><button class="b" id="add">➕ Thêm mục</button></div>
+<div class="bar"><div id="bar"></div></div><div class="st" id="rst"></div></section>
+
+<section class="p" id="res" style="display:none"><h2>4. Duyệt thẻ &amp; xuất .apkg</h2>
+<div class="r" style="margin:0 0 10px"><span id="cnt" class="t"></span><button class="b pr" id="exp">📦 Xuất file .apkg</button></div><div class="st" id="est"></div>
+<div class="cl"><table><thead><tr><th>Từ</th><th>Loại · Cấp</th><th>Nghĩa</th><th>Đồng/Trái nghĩa</th><th></th></tr></thead><tbody id="cards"></tbody></table></div></section>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+const LV={en:["B1+","B2+","C1+","A2+"],fr:["B1+","B2+","C1+","A2+"],de:["B1+","B2+","C1+","A2+"],it:["B1+","B2+","C1+","A2+"],ja:["JLPT N3+","JLPT N2+","JLPT N1+","JLPT N4+"],zh:["HSK 4+","HSK 5+","HSK 6+","HSK 3+"]};
+const S={book:"",pages:0,chs:[],cards:[],stop:false,run:false};
+const say=(id,t,c)=>{$(id).textContent=t;$(id).className="st "+(c||"")};
+const fillLv=()=>$("level").innerHTML=LV[$("lang").value].map(x=>`<option>${x}</option>`).join("");
+$("lang").onchange=fillLv;fillLv();
+$("prov").onchange=()=>$("model").value=$("prov").value=="gemini"?"gemini-2.5-flash":"gpt-5-mini";
+
+function drawChs(){const tb=$("chs");tb.innerHTML="";
+ S.chs.forEach((c,i)=>{const tr=document.createElement("tr");
+  tr.innerHTML=`<td><input type=checkbox ${c.sel?"checked":""}></td><td><input type=text></td><td><input type=number min=1></td><td><input type=number min=1></td><td><button class=b>🗑</button></td>`;
+  const [ck,ti,a,z]=tr.querySelectorAll("input");ti.value=c.title;a.value=c.start;z.value=c.end;
+  ck.onchange=()=>c.sel=ck.checked;ti.oninput=()=>c.title=ti.value;
+  a.onchange=()=>c.start=Math.max(1,+a.value||1);z.onchange=()=>c.end=Math.min(S.pages||9999,Math.max(c.start,+z.value||1));
+  tr.querySelector("button").onclick=()=>{S.chs.splice(i,1);drawChs()};tb.append(tr)})}
+$("add").onclick=()=>{S.chs.push({title:"Phần mới",start:1,end:S.pages||1,sel:true});drawChs()};
+
+$("pdf").onchange=async()=>{const f=$("pdf").files[0];if(!f)return;say("pst","⏳ Đang tải và đọc PDF…");
+ const fd=new FormData();fd.append("file",f);
+ try{const r=await fetch("/api/inspect",{method:"POST",body:fd}),d=await r.json();if(!r.ok)throw Error(d.detail);
+  S.book=d.book_id;S.pages=d.pages;$("deck").value=$("deck").value||f.name.replace(/\.[^.]+$/,"");
+  S.chs=d.chapters.length?d.chapters.map(c=>({...c,sel:true})):[{title:"Toàn quyển",start:1,end:d.pages,sel:true}];drawChs();
+  say("pst",d.has_text?`✓ ${d.ext.slice(1).toUpperCase()} · ${d.pages} ${d.virtual?"đoạn (≈2.500 ký tự/đoạn)":"trang"} · ${d.chapters.length||"không có"} chương tự nhận`:`⚠ ${d.pages} trang nhưng không đọc được chữ (có thể là PDF scan).`,d.has_text?"ok":"er");
+  $("run").disabled=false}catch(e){say("pst","❌ "+e.message,"er")}};
+
+$("test").onclick=async()=>{const fd=new FormData();fd.append("provider",$("prov").value);fd.append("model",$("model").value);fd.append("api_key",$("key").value.trim());
+ say("ast","⏳ …");try{const r=await fetch("/api/test-ai",{method:"POST",body:fd}),d=await r.json();if(!r.ok)throw Error(d.detail);say("ast","✅ "+d.message,"ok")}catch(e){say("ast","❌ "+e.message,"er")}};
+
+async function win(a,z){const fd=new FormData();
+ Object.entries({book_id:S.book,start_page:a,end_page:z,lang:$("lang").value,level:$("level").value,provider:$("prov").value,model:$("model").value.trim(),api_key:$("key").value.trim()}).forEach(([k,v])=>fd.append(k,v));
+ for(let t=0;t<2;t++){const r=await fetch("/api/analyze",{method:"POST",body:fd}),d=await r.json().catch(()=>({}));
+  if(r.ok)return d.cards;if(r.status==404&&t==0){const f=$("pdf").files[0],g=new FormData();g.append("file",f);const x=await(await fetch("/api/inspect",{method:"POST",body:g})).json();S.book=x.book_id;fd.set("book_id",S.book);continue}
+  throw Error(d.detail||("Lỗi "+r.status))}}
+
+$("run").onclick=async()=>{if(!$("key").value.trim())return say("rst","Nhập API key ở bước 2.","er");
+ const todo=S.chs.filter(c=>c.sel);if(!todo.length)return say("rst","Chưa chọn mục nào.","er");
+ const w=Math.min(10,Math.max(1,+$("win").value||3)),tot=todo.reduce((s,c)=>s+c.end-c.start+1,0);let done=0;
+ S.stop=false;S.run=true;$("run").style.display="none";$("stop").style.display="";$("res").style.display="";
+ const seen=new Set(S.cards.map(c=>c.chapter+"|"+c.term.toLowerCase()));
+ try{for(const ch of todo){for(let p=ch.start;p<=ch.end;p+=w){if(S.stop)throw Error("Đã dừng — thẻ đã có vẫn được giữ.");
+   const e=Math.min(p+w-1,ch.end);say("rst",`⏳ “${ch.title}” · trang ${p}–${e}/${ch.end} · ${S.cards.length} thẻ`);
+   const cs=await win(p,e);for(const c of cs){const k=ch.title+"|"+c.term.toLowerCase();if(seen.has(k))continue;seen.add(k);c.chapter=ch.title;S.cards.push(c)}
+   done+=e-p+1;$("bar").style.width=Math.round(done/tot*100)+"%";draw()}}
+  say("rst",`✅ Xong · ${S.cards.length} thẻ. Kiểm tra rồi xuất .apkg.`,"ok")}
+ catch(e){say("rst","⏸ "+e.message,"er")}
+ S.run=false;$("run").style.display="";$("stop").style.display="none"};
+$("stop").onclick=()=>{S.stop=true;say("rst","Đang dừng sau lượt hiện tại…")};
+
+function draw(){$("cnt").textContent=S.cards.length+" thẻ";const tb=$("cards");tb.innerHTML="";
+ S.cards.forEach((c,i)=>{const tr=document.createElement("tr"),sy=(c.synonyms||[]).map(x=>x.w||x).join(", "),an=(c.antonyms||[]).map(x=>x.w||x).join(", ");
+  tr.innerHTML=`<td class=t></td><td class=mu></td><td></td><td class=mu></td><td><button class=b>🗑</button></td>`;const td=tr.children;
+  td[0].textContent=c.term+(c.reading?` · ${c.reading}`:"");td[1].textContent=`${c.pos||""} · ${c.level||""}`;td[2].textContent=c.vi;td[3].textContent=`≈ ${sy}${an?"  ≠ "+an:""}`;
+  td[4].firstChild.onclick=()=>{S.cards.splice(i,1);draw()};tb.append(tr)})}
+
+$("exp").onclick=async()=>{say("est","⏳ Đang đóng gói…");
+ try{const r=await fetch("/api/export",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({deck_title:$("deck").value.trim()||"Ban Học Tập",lang:$("lang").value,cards:S.cards})});
+  if(!r.ok)throw Error((await r.json().catch(()=>({}))).detail||"Lỗi xuất file");
+  const n=r.headers.get("X-Exported-Count"),d=r.headers.get("X-Deck-Count"),cd=r.headers.get("Content-Disposition")||"",m=cd.match(/filename="?([^";]+)/),
+  u=URL.createObjectURL(await r.blob()),a=document.createElement("a");a.href=u;a.download=m?m[1]:"export.apkg";a.click();URL.revokeObjectURL(u);
+  say("est",`✅ Đã xuất ${n} thẻ · ${d} deck`,"ok")}catch(e){say("est","❌ "+e.message,"er")}};
+window.onbeforeunload=e=>{if(S.run){e.preventDefault();e.returnValue=""}};
+</script></body></html>

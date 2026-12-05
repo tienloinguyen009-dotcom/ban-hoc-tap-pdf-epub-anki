@@ -1,0 +1,249 @@
+/* --- BIẾN MÀU SẮC & GIAO DIỆN TƯƠNG LAI --- */
+:root {
+  --bg-color: #090d16;
+  --card-bg: rgba(16, 24, 40, 0.85);
+  --border-color: rgba(212, 175, 55, 0.3);
+  --gold-primary: #D4AF37; /* Vàng đồng từ logo */
+  --gold-light: #F3E5AB;
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+  --accent-glow: rgba(212, 175, 55, 0.18);
+}
+
+/* --- CÀI ĐẶT CHUNG (Căn giữa tuyệt đối) --- */
+.card {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* --- KHUNG THẺ CHÍNH --- */
+.future-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 25px 30px 30px 30px;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 
+              0 0 20px var(--accent-glow);
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* --- LOGO Ở GÓC TRÁI & TIÊU ĐỀ --- */
+.card-header-left {
+  position: absolute;
+  top: 20px;
+  left: 25px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo-container {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid var(--gold-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+}
+
+.brand-logo-img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+}
+
+.brand-title {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--gold-light);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* --- HUY HIỆU CLASSIFY Ở GÓC PHẢI --- */
+.classify-badge-top {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  background: linear-gradient(135deg, var(--gold-primary), #997A15);
+  color: #000;
+  font-weight: 700;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: 1px;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+  text-transform: uppercase;
+}
+
+/* --- NỘI DUNG MẶT TRƯỚC --- */
+.main-content {
+  padding: 35px 0 10px 0;
+}
+
+.vocabulary {
+  font-size: 42px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--text-main) 30%, var(--gold-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0 0 10px 0;
+  letter-spacing: -0.5px;
+}
+
+.meta-info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  color: var(--gold-light);
+  font-weight: 500;
+}
+
+.meta-info .dot {
+  color: var(--text-muted);
+}
+
+.meta-info .pos {
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+/* --- FOOTER GỢI Ý --- */
+.card-footer {
+  margin-top: 15px;
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+/* --- ĐƯỜNG PHÂN CÁCH MẶT TRƯỚC & SAU --- */
+.card-divider {
+  width: 80%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+  margin: 20px auto;
+  border-radius: 2px;
+  opacity: 0.6;
+}
+
+/* --- NỘI DUNG MẶT SAU --- */
+.back-details {
+  border-color: rgba(212, 175, 55, 0.5);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 
+              0 0 25px rgba(212, 175, 55, 0.25);
+}
+
+.definition-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.def-box {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 12px 18px;
+  text-align: left;
+}
+
+.def-box .label {
+  background: rgba(212, 175, 55, 0.15);
+  color: var(--gold-light);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-right: 15px;
+  letter-spacing: 1px;
+  flex-shrink: 0;
+}
+
+.def-box .content {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.vi-def .content {
+  color: #E2E8F0;
+}
+
+.en-def .content {
+  color: var(--gold-light);
+  font-weight: 500;
+}
+
+/* --- PHẦN VÍ DỤ --- */
+.examples-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.example-item {
+  background: rgba(0, 0, 0, 0.3);
+  border-left: 3px solid var(--gold-primary);
+  border-radius: 0 12px 12px 0;
+  padding: 10px 15px;
+}
+
+.ex-number {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--gold-light);
+  letter-spacing: 1px;
+  margin-bottom: 3px;
+  opacity: 0.8;
+}
+
+.example-text {
+  font-size: 15px;
+  color: var(--text-main);
+  margin: 0 0 3px 0;
+  font-weight: 500;
+}
+
+.example-meaning {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+  font-style: italic;
+}
+/* --- BỔ SUNG: THESAURUS & KHẨU HIỆU --- */
+.motto{margin-top:14px;font-size:11px;color:var(--gold-light);opacity:.75;letter-spacing:.3px}
+.thes-section{margin-top:16px;padding:12px 14px;border:1px dashed rgba(212,175,55,.4);border-radius:12px;text-align:left;background:rgba(212,175,55,.05)}
+.thes-title{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--gold-primary);margin-bottom:8px}
+.thes-row{display:flex;align-items:flex-start;gap:12px;margin:6px 0}
+.thes-row .label{background:rgba(212,175,55,.15);color:var(--gold-light);font-size:13px;font-weight:700;padding:1px 8px;border-radius:6px;flex-shrink:0}
+.thes-list{font-size:14px;color:var(--text-main)}
+.thes-list .chip{display:inline-block;margin:0 6px 4px 0;padding:1px 9px;border:1px solid rgba(212,175,55,.35);border-radius:14px;font-size:13px}
+.thes-list .chip small{color:var(--text-muted)}
+.thes-list.shade{font-size:13px;color:var(--text-muted);font-style:italic}
